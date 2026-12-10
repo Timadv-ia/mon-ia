@@ -4,8 +4,8 @@ import smtplib
 from email.mime.text import MIMEText
 
 # Config
-GROQ_API_KEY = "gsk_VRAIE_CLE_ICI" # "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"
-TON_EMAIL = "tonmail@gmail.com"     # Timotheegallato3004@gmail.com
+GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+TON_EMAIL = "Timotheegallato3004@gmail.com"     # Timotheegallato3004@gmail.com
 
 st.set_page_config(page_title="Générateur SEO", page_icon="🛍️")
 st.title("🛍️ Générateur Fiche Produit SEO")
