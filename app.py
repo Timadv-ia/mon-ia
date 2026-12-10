@@ -30,7 +30,7 @@ def envoyer_mail(nb_utilisateurs):
         pass
 
 with st.form("form"):
-    name = st.text_input("llama-3.1-8b-instant")
+    name = st.text_input("nom du produit")
     features = st.text_area("Points forts")
     btn = st.form_submit_button("✨ Générer la fiche")
 
@@ -46,6 +46,6 @@ if btn:
             url = "https://api.groq.com/openai/v1/chat/completions"
             headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
             prompt = f"Rédige une fiche produit SEO vendeuse en français pour : {name}. Caractéristiques : {features}."
-            payload = {"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}]}
+            payload = {"model": "llama-3.1-8b-instant", "messages": [{"role": "user", "content": prompt}]}
             res = requests.post(url, json=payload, headers=headers)
             st.markdown(res.json()['choices'][0]['message']['content'])
