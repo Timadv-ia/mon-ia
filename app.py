@@ -30,7 +30,7 @@ def envoyer_mail(nb_utilisateurs):
         pass
 
 with st.form("form"):
-    name = st.text_input("Nom du produit")
+    name = st.text_input("llama-3.1-8b-instant")
     features = st.text_area("Points forts")
     btn = st.form_submit_button("✨ Générer la fiche")
 
