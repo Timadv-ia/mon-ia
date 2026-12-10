@@ -48,9 +48,5 @@ if btn:
             prompt = f"Rédige une fiche produit SEO vendeuse en français pour : {name}. Caractéristiques : {features}."
             payload = {"model":"llama-3.1-8b-instant", "messages": [{"role": "user", "content": prompt}]}
             res = requests.post(url, json=payload, headers=headers)
-            /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
-            nner/exec_code.py:136 in exec_func_with_error_handling          
-            /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
-            nner/script_runner.py:953 in code_to_exec                                     
-            /mount/src/mon-ia/app.py:51 in <module>   
+            
             
