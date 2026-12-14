@@ -41,7 +41,7 @@ if btn:
             url = "https://api.groq.com/openai/v1/chat/completions"
             headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
             prompt = f"Rédige une fiche produit SEO vendeuse en français pour : {name}, caractéristiques : {features}."
-            payload = {"model": "llama-3.1-8b-instant", "messages": [{"role": "user", "content": prompt}]}
+            payload = {"model": "openai/gpt-oss-120b", "messages": [{"role": "user", "content": prompt}]}
             res = requests.post(url, json=payload, headers=headers)
             data = res.json()
             if "choices" in data:
