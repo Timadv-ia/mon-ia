@@ -31,10 +31,20 @@ def nettoyer_pour_txt(texte_md: str) -> str:
     texte = re.sub(r"\n{3,}", "\n\n", texte)
     return texte.strip()
 
-# --- DESIGN SAAS PREMIUM (ÉPURÉ, SOMBRE & LUMINEUX) ---
+# --- DESIGN SAAS PREMIUM ---
 st.markdown("""
 <style>
-    /* Fond global travailler (gris ardoise très doux + halo indigo subtil) */
+    /* Rendre la barre blanche du haut transparente pour supprimer la coupure */
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+        height: 0px !important;
+    }
+    /* Cacher le menu et la barre d'outils en haut pour un look 100% site pro */
+    #MainMenu, footer, div[data-testid="stToolbar"] {
+        visibility: hidden !important;
+    }
+
+    /* Fond global travaillé */
     .stApp {
         background:
             radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
@@ -43,12 +53,12 @@ st.markdown("""
         color: #f8fafc;
     }
     .block-container {
-        padding-top: 2.2rem;
+        padding-top: 3rem !important;
         padding-bottom: 3.5rem;
         max-width: 720px;
     }
 
-    /* En-tête épuré sans gros encadré */
+    /* En-tête épuré */
     .badge-top {
         display: inline-block;
         background: rgba(99, 102, 241, 0.18);
@@ -58,7 +68,7 @@ st.markdown("""
         font-weight: 600;
         padding: 0.28rem 0.75rem;
         border-radius: 999px;
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.85rem;
         letter-spacing: 0.04em;
     }
     .main-title {
@@ -99,7 +109,7 @@ st.markdown("""
         box-shadow: 0 14px 35px rgba(0, 0, 0, 0.30);
     }
 
-    /* Labels du formulaire bien lisibles */
+    /* Labels bien lisibles */
     div[data-testid="stForm"] label,
     div[data-testid="stForm"] .stMarkdown p {
         color: #e2e8f0 !important;
@@ -107,13 +117,18 @@ st.markdown("""
         font-size: 0.9rem !important;
     }
 
-    /* Champs de saisie */
+    /* Champs de saisie + exemples (placeholders) BIEN VISIBLES */
     div[data-testid="stForm"] input,
     div[data-testid="stForm"] textarea {
         background-color: #0f172a !important;
         color: #f8fafc !important;
         border: 1px solid #334155 !important;
         border-radius: 10px !important;
+    }
+    div[data-testid="stForm"] input::placeholder,
+    div[data-testid="stForm"] textarea::placeholder {
+        color: #94a3b8 !important;
+        opacity: 1 !important;
     }
     div[data-testid="stForm"] input:focus,
     div[data-testid="stForm"] textarea:focus {
@@ -140,7 +155,7 @@ st.markdown("""
         transform: translateY(-1px);
     }
 
-    /* Conteneur natif de résultat (zéro boîte vide) */
+    /* Conteneur natif de résultat */
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background: #1e293b !important;
         border: 1px solid rgba(129, 140, 248, 0.35) !important;
@@ -327,7 +342,7 @@ Liste courte et propre reprenant uniquement les données fournies.
             except Exception as e:
                 st.error(f"Impossible de joindre le service pour le moment : {e}")
 
-# --- AFFICHAGE PROPRE (SANS ENCADRÉ VIDE) ---
+# --- AFFICHAGE PROPRE ---
 if st.session_state["derniere_fiche"]:
     with st.container(border=True):
         st.markdown(st.session_state["derniere_fiche"])
